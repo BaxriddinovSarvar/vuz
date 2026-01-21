@@ -1,0 +1,28 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+body { background: #f4f7f6; height: 100vh; overflow: hidden; }
+
+.active-section { display: flex !important; }
+.panel-section { display: none; height: 100%; }
+#login-section { display: none; justify-content: center; align-items: center; height: 100%; background: #2c3e50; }
+.login-card { background: white; padding: 30px; border-radius: 8px; width: 300px; text-align: center; }
+.login-card input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; }
+.login-card button { width: 100%; padding: 10px; background: #3498db; color: white; border: none; cursor: pointer; }
+
+.admin-bg { background: #2c3e50; color: white; }
+.teacher-bg { background: #d35400; color: white; }
+.student-bg { background: #27ae60; color: white; }
+
+aside { width: 220px; display: flex; flex-direction: column; padding: 20px 0; }
+.brand { font-size: 22px; font-weight: bold; text-align: center; margin-bottom: 20px; }
+aside ul { list-style: none; }
+aside li { padding: 15px 20px; cursor: pointer; transition: 0.3s; }
+aside li:hover, aside li.active { background: rgba(255,255,255,0.2); }
+
+main { flex: 1; padding: 20px; overflow-y: auto; }
+header { background: white; padding: 15px; margin-bottom: 20px; border-radius: 5px; font-weight: bold; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.form-box { background: white; padding: 15px; margin-bottom: 15px; display: flex; gap: 10px; border-radius: 5px; }
+.styled-table { width: 100%; border-collapse: collapse; background: white; }
+.styled-table th, .styled-table td { padding: 10px; border: 1px solid #ddd; text-align: left; }

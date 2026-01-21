@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniSystem Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-section" class="active-section">
+        <div class="login-card">
+            <h2>UniSystem</h2>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Login" required>
+                <input type="password" id="password" placeholder="Parol" required>
+                <button type="submit">Kirish</button>
+            </form>
+            <p id="login-msg"></p>
+        </div>
+    </div>
+
+    <div id="admin-panel" class="panel-section">
+        <aside class="sidebar admin-bg">
+            <div class="brand">Admin</div>
+            <ul>
+                <li onclick="app.switchTab('admin', 'students')" class="active">Talabalar</li>
+                <li onclick="app.switchTab('admin', 'teachers')">O'qituvchilar</li>
+                <li onclick="app.switchTab('admin', 'schedule')">Jadval</li>
+                <li onclick="app.switchTab('admin', 'settings')">Sozlamalar</li>
+                <li onclick="app.logout()">Chiqish</li>
+            </ul>
+        </aside>
+        <main>
+            <header>Admin: <span id="admin-name"></span></header>
+            
+            <div id="admin-students" class="tab-content active">
+                <h3>Talaba Qo'shish</h3>
+                <div class="form-box">
+                    <input type="text" id="new-st-name" placeholder="Ism Familiya">
+                    <input type="text" id="new-st-id" placeholder="Login ID">
+                    <button onclick="admin.addStudent()">Qo'shish</button>
+                </div>
+                <div id="admin-st-list"></div>
+            </div>
+
+            <div id="admin-teachers" class="tab-content">
+                <h3>O'qituvchi Qo'shish</h3>
+                <div class="form-box">
+                    <input type="text" id="new-tch-name" placeholder="O'qituvchi Ismi">
+                    <input type="text" id="new-tch-id" placeholder="Login ID">
+                    <select id="new-tch-subject"></select> 
+                    <button onclick="admin.addTeacher()">Qo'shish</button>
+                </div>
+                <div id="admin-tch-list"></div>
+            </div>
+
+            <div id="admin-schedule" class="tab-content">
+                <h3>Jadvalga Dars Qo'shish</h3>
+                <div class="form-box">
+                    <select id="sch-day">
+                        <option>Dushanba</option><option>Seshanba</option><option>Chorshanba</option>
+                        <option>Payshanba</option><option>Juma</option>
+                    </select>
+                    <input type="time" id="sch-time" required>
+                    <select id="sch-subj"></select>
+                    <button onclick="admin.addSchedule()">Qo'shish</button>
+                </div>
+                <div id="admin-sch-list"></div>
+            </div>
+
+            <div id="admin-settings" class="tab-content">
+                <h3>Parolni O'zgartirish</h3>
+                <div class="form-box">
+                    <input type="password" id="adm-old-pass" placeholder="Eski parol">
+                    <input type="password" id="adm-new-pass" placeholder="Yangi parol">
+                    <button onclick="app.changePassword('adm')">Saqlash</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="teacher-panel" class="panel-section">
+        <aside class="sidebar teacher-bg">
+            <div class="brand">O'qituvchi</div>
+            <div style="text-align: center; font-size: 14px; margin-bottom: 10px;">Fan: <b id="teacher-subject-display"></b></div>
+            <ul>
+                <li onclick="app.switchTab('teacher', 'grading')" class="active">Baho Qo'yish</li>
+                <li onclick="app.switchTab('teacher', 'deadlines')">Dedlaynlar</li>
+                <li onclick="app.switchTab('teacher', 'settings')">Sozlamalar</li>
+                <li onclick="app.logout()">Chiqish</li>
+            </ul>
+        </aside>
+        <main>
+            <header>O'qituvchi: <span id="teacher-name"></span></header>
+            
+            <div id="teacher-grading" class="tab-content active">
+                <h3>Baho Qo'yish</h3>
+                <div class="form-box">
+                    <select id="grade-student"></select>
+                    <input type="text" id="grade-subject" readonly style="background: #eee;">
+                    <input type="number" id="grade-value" placeholder="Baho (0-5)" min="0" max="5">
+                    <button onclick="teacher.addGrade()">Qo'yish</button>
+                </div>
+                <table class="styled-table">
+                    <thead><tr><th>Talaba</th><th>Fan</th><th>Baho</th><th>Action</th></tr></thead>
+                    <tbody id="teacher-grade-body"></tbody>
+                </table>
+            </div>
+
+            <div id="teacher-deadlines" class="tab-content">
+                <h3>Dedlayn Berish</h3>
+                <div class="form-box" style="flex-direction: column; align-items: start;">
+                    <input type="text" id="dl-subject" readonly style="background: #eee; width: 100%; margin-bottom: 5px;">
+                    <input type="text" id="dl-task" placeholder="Topshiriq nomi" style="width: 100%; margin-bottom: 5px;">
+                    <input type="date" id="dl-date" style="width: 100%; margin-bottom: 5px;">
+                    <label>Vazifa fayli (ixtiyoriy):</label>
+                    <input type="file" id="dl-file" style="margin-bottom: 5px;">
+                    <button onclick="teacher.addDeadline()" style="width: 100%;">E'lon qilish</button>
+                </div>
+                <ul id="teacher-dl-list"></ul>
+            </div>
+
+            <div id="teacher-settings" class="tab-content">
+                <h3>Parolni O'zgartirish</h3>
+                <div class="form-box">
+                    <input type="password" id="tch-old-pass" placeholder="Eski parol">
+                    <input type="password" id="tch-new-pass" placeholder="Yangi parol">
+                    <button onclick="app.changePassword('tch')">Saqlash</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="student-panel" class="panel-section">
+        <aside class="sidebar student-bg">
+            <div class="brand">Talaba</div>
+            <ul>
+                <li onclick="app.switchTab('student', 'dashboard')" class="active">Asosiy</li>
+                <li onclick="app.switchTab('student', 'schedule')">Dars Jadvali</li>
+                <li onclick="app.switchTab('student', 'grades')">Baholarim</li>
+                <li onclick="app.switchTab('student', 'settings')">Sozlamalar</li>
+                <li onclick="app.logout()">Chiqish</li>
+            </ul>
+        </aside>
+        <main>
+            <header>Talaba: <span id="student-name"></span></header>
+            
+            <div id="student-dashboard" class="tab-content active">
+                <h3>Fanlar va Topshiriqlar</h3>
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Fan</th>
+                            <th>Vazifa</th>
+                            <th>Fayl (O'qituvchi)</th>
+                            <th>Muddati</th>
+                            <th>Javob Yuborish</th>
+                        </tr>
+                    </thead>
+                    <tbody id="st-subjects-body"></tbody>
+                </table>
+            </div>
+
+            <div id="student-schedule" class="tab-content">
+                <h3>Haftalik Dars Jadvali</h3>
+                <table class="styled-table">
+                    <thead><tr><th>Kun</th><th>Vaqt</th><th>Fan</th></tr></thead>
+                    <tbody id="st-schedule-body"></tbody>
+                </table>
+            </div>
+
+            <div id="student-grades" class="tab-content">
+                <h3>Mening Baholarim</h3>
+                <table class="styled-table">
+                    <thead><tr><th>Fan</th><th>Baho</th></tr></thead>
+                    <tbody id="st-grade-body"></tbody>
+                </table>
+            </div>
+
+            <div id="student-settings" class="tab-content">
+                <h3>Parolni O'zgartirish</h3>
+                <div class="form-box">
+                    <input type="password" id="st-old-pass" placeholder="Eski parol">
+                    <input type="password" id="st-new-pass" placeholder="Yangi parol">
+                    <button onclick="app.changePassword('st')">Saqlash</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
